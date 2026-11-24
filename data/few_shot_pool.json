@@ -1,0 +1,98 @@
+[
+  {
+    "id": "univ_fewshot_001",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "List the names of all students who belong to the 'Mathematics' department.",
+    "gold_sql": "SELECT name FROM students WHERE department = 'Mathematics';",
+    "hardness": "easy",
+    "sql_components": ["WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_002",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Find the total number of enrolled students across all courses.",
+    "gold_sql": "SELECT COUNT(DISTINCT student_id) FROM enrollments;",
+    "hardness": "easy",
+    "sql_components": ["COUNT", "DISTINCT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_003",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "What is the average credit count for courses whose names contain 'Programming'?",
+    "gold_sql": "SELECT AVG(credits) FROM courses WHERE course_name LIKE '%Programming%';",
+    "hardness": "easy",
+    "sql_components": ["AVG", "LIKE", "WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_004",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Show each department alongside the total count of students in it.",
+    "gold_sql": "SELECT department, COUNT(*) AS student_count FROM students GROUP BY department;",
+    "hardness": "medium",
+    "sql_components": ["GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_005",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Which courses have an average grade of at least 80?",
+    "gold_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name HAVING AVG(g.grade) >= 80;",
+    "hardness": "hard",
+    "sql_components": ["JOIN", "GROUP BY", "HAVING", "AVG"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_006",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Find the names of students who have enrolled in course ID 1.",
+    "gold_sql": "SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id WHERE e.course_id = 1;",
+    "hardness": "medium",
+    "sql_components": ["JOIN", "WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_007",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Find the names of students whose age is strictly greater than the average student age.",
+    "gold_sql": "SELECT name FROM students WHERE age > (SELECT AVG(age) FROM students);",
+    "hardness": "hard",
+    "sql_components": ["SUBQUERY", "AVG", "WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "univ_fewshot_008",
+    "db_id": "university",
+    "db_path": "data/university.db",
+    "question": "Show the 3 courses that have the highest number of credits, ordered alphabetically by name in case of ties.",
+    "gold_sql": "SELECT course_name, credits FROM courses ORDER BY credits DESC, course_name ASC LIMIT 3;",
+    "hardness": "medium",
+    "sql_components": ["ORDER BY", "LIMIT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  }
+]
