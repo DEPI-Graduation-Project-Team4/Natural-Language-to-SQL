@@ -46,8 +46,8 @@
   {
     "id": "univ_dev_005",
     "db_id": "university",
-    "question": "How many students are in each department?",
-    "gold_sql": "SELECT department, COUNT(*) AS student_count FROM students GROUP BY department;",
+    "question": "How many courses are offered for each credit value?",
+    "gold_sql": "SELECT credits, COUNT(*) AS course_count FROM courses GROUP BY credits;",
     "hardness": "medium",
     "sql_components": ["GROUP BY", "COUNT"],
     "is_ambiguous": false,

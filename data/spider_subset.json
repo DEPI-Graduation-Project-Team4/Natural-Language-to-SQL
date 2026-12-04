@@ -1,122 +1,266 @@
 [
   {
-    "id": 1,
-    "db_id": "car_1",
-    "question": "How many countries does each continent have? List the continent id, continent name and the number of countries.",
-    "gold_sql": "SELECT T1.ContId ,  T1.Continent ,  count(*) FROM CONTINENTS AS T1 JOIN COUNTRIES AS T2 ON T1.ContId  =  T2.Continent GROUP BY T1.ContId;"
+    "id": "spider_concert_singer_001",
+    "db_id": "concert_singer",
+    "question": "How many singers are there?",
+    "gold_sql": "SELECT COUNT(*) FROM singer;",
+    "hardness": "easy",
+    "sql_components": ["COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 2,
-    "db_id": "car_1",
-    "question": "Which model of the car has the minimum horsepower?",
-    "gold_sql": "SELECT T1.Model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id ORDER BY T2.horsepower ASC LIMIT 1;"
+    "id": "spider_concert_singer_002",
+    "db_id": "concert_singer",
+    "question": "List the names and countries of singers who are older than 30.",
+    "gold_sql": "SELECT Name, Country FROM singer WHERE Age > 30;",
+    "hardness": "easy",
+    "sql_components": ["WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 3,
-    "db_id": "car_1",
-    "question": "Find the model of the car whose weight is below the average weight.",
-    "gold_sql": "SELECT T1.model FROM CAR_NAMES AS T1 JOIN CARS_DATA AS T2 ON T1.MakeId  =  T2.Id WHERE T2.Weight  <  (SELECT avg(Weight) FROM CARS_DATA)"
+    "id": "spider_concert_singer_003",
+    "db_id": "concert_singer",
+    "question": "Show each country and the number of singers from that country.",
+    "gold_sql": "SELECT Country, COUNT(*) FROM singer GROUP BY Country;",
+    "hardness": "medium",
+    "sql_components": ["GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 4,
-    "db_id": "car_1",
-    "question": "Find the make and production time of the cars that were produced in the earliest year?",
-    "gold_sql": "SELECT T2.Make ,  T1.Year FROM CARS_DATA AS T1 JOIN CAR_NAMES AS T2 ON T1.Id  =  T2.MakeId WHERE T1.Year  =  (SELECT min(YEAR) FROM CARS_DATA);"
+    "id": "spider_concert_singer_004",
+    "db_id": "concert_singer",
+    "question": "List the names and capacities of the 3 stadiums with the largest capacity, ordered from highest to lowest.",
+    "gold_sql": "SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 3;",
+    "hardness": "medium",
+    "sql_components": ["ORDER BY", "LIMIT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 5,
-    "db_id": "car_1",
-    "question": "Which of the countries has the most car makers? List the country name.",
-    "gold_sql": "SELECT T2.CountryName FROM CAR_MAKERS AS T1 JOIN COUNTRIES AS T2 ON T1.Country  =  T2.CountryId GROUP BY T1.Country ORDER BY Count(*) DESC LIMIT 1;"
+    "id": "spider_concert_singer_005",
+    "db_id": "concert_singer",
+    "question": "Show the concert names and the number of singers performing in each concert.",
+    "gold_sql": "SELECT c.concert_Name, COUNT(sc.Singer_ID) FROM concert AS c JOIN singer_in_concert AS sc ON c.concert_ID = sc.concert_ID GROUP BY c.concert_ID, c.concert_Name;",
+    "hardness": "hard",
+    "sql_components": ["JOIN", "GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 6,
-    "db_id": "flight_2",
-    "question": "Which country does Airline \"JetBlue Airways\" belong to?",
-    "gold_sql": "SELECT Country FROM AIRLINES WHERE Airline  =  \"JetBlue Airways\""
+    "id": "spider_concert_singer_006",
+    "db_id": "concert_singer",
+    "question": "Find the names of stadiums that have never hosted a concert.",
+    "gold_sql": "SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);",
+    "hardness": "hard",
+    "sql_components": ["WHERE", "SUBQUERY"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 7,
-    "db_id": "flight_2",
-    "question": "List the airport code and name in the city of Anthony.",
-    "gold_sql": "SELECT AirportCode ,  AirportName FROM AIRPORTS WHERE city  =  \"Anthony\""
+    "id": "spider_concert_singer_007",
+    "db_id": "concert_singer",
+    "question": "Find the names of singers who performed in both 2014 and 2015.",
+    "gold_sql": "SELECT s.Name FROM singer AS s JOIN singer_in_concert AS sc ON s.Singer_ID = sc.Singer_ID JOIN concert AS c ON sc.concert_ID = c.concert_ID WHERE c.Year = '2014' INTERSECT SELECT s.Name FROM singer AS s JOIN singer_in_concert AS sc ON s.Singer_ID = sc.Singer_ID JOIN concert AS c ON sc.concert_ID = c.concert_ID WHERE c.Year = '2015';",
+    "hardness": "extra_hard",
+    "sql_components": ["JOIN", "WHERE", "INTERSECT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 8,
-    "db_id": "flight_2",
-    "question": "How many flights depart from City Aberdeen?",
-    "gold_sql": "SELECT count(*) FROM FLIGHTS AS T1 JOIN AIRPORTS AS T2 ON T1.SourceAirport  =  T2.AirportCode WHERE T2.City  =  \"Aberdeen\""
+    "id": "spider_concert_singer_008",
+    "db_id": "concert_singer",
+    "question": "Show the names of stadiums whose capacity is greater than the average stadium capacity and that hosted at least one concert, along with their concert count.",
+    "gold_sql": "SELECT st.Name, COUNT(c.concert_ID) FROM stadium AS st JOIN concert AS c ON st.Stadium_ID = c.Stadium_ID WHERE st.Capacity > (SELECT AVG(Capacity) FROM stadium) GROUP BY st.Stadium_ID, st.Name;",
+    "hardness": "extra_hard",
+    "sql_components": ["JOIN", "WHERE", "SUBQUERY", "AVG", "GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 9,
-    "db_id": "flight_2",
-    "question": "Which city has most number of arriving flights?",
-    "gold_sql": "SELECT T1.City FROM AIRPORTS AS T1 JOIN FLIGHTS AS T2 ON T1.AirportCode  =  T2.DestAirport GROUP BY T1.City ORDER BY count(*) DESC LIMIT 1"
-  },
-  {
-    "id": 10,
-    "db_id": "flight_2",
-    "question": "Find all airlines that have flights from both airports 'APG' and 'CVO'.",
-    "gold_sql": "SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"APG\" INTERSECT SELECT T1.Airline FROM AIRLINES AS T1 JOIN FLIGHTS AS T2 ON T1.uid  =  T2.Airline WHERE T2.SourceAirport  =  \"CVO\""
-  },
-  {
-    "id": 11,
+    "id": "spider_pets_1_001",
     "db_id": "pets_1",
-    "question": "Find the number of pets whose weight is heavier than 10.",
-    "gold_sql": "SELECT count(*) FROM pets WHERE weight  >  10"
+    "question": "Find the number of pets whose weight is greater than 10.",
+    "gold_sql": "SELECT COUNT(*) FROM Pets WHERE weight > 10;",
+    "hardness": "easy",
+    "sql_components": ["COUNT", "WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 12,
+    "id": "spider_pets_1_002",
     "db_id": "pets_1",
-    "question": "Find the maximum weight for each type of pet. List the maximum weight and pet type.",
-    "gold_sql": "SELECT max(weight) ,  petType FROM pets GROUP BY petType"
+    "question": "List the first and last names of all students whose age is at least 22.",
+    "gold_sql": "SELECT Fname, LName FROM Student WHERE Age >= 22;",
+    "hardness": "easy",
+    "sql_components": ["WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 13,
+    "id": "spider_pets_1_003",
     "db_id": "pets_1",
-    "question": "Find the number of dog pets that are raised by female students (with sex F).",
-    "gold_sql": "SELECT count(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T2.petid  =  T3.petid WHERE T1.sex  =  'F' AND T3.pettype  =  'dog'"
+    "question": "Find the maximum weight for each type of pet.",
+    "gold_sql": "SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType;",
+    "hardness": "medium",
+    "sql_components": ["GROUP BY", "MAX"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 14,
+    "id": "spider_pets_1_004",
     "db_id": "pets_1",
-    "question": "Find the first name of students who have both cat and dog pets .",
-    "gold_sql": "select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'cat' intersect select t1.fname from student as t1 join has_pet as t2 on t1.stuid  =  t2.stuid join pets as t3 on t3.petid  =  t2.petid where t3.pettype  =  'dog'"
+    "question": "Show each city code and the number of students living there, ordered from most to fewest students, limited to the top 5.",
+    "gold_sql": "SELECT city_code, COUNT(*) FROM Student GROUP BY city_code ORDER BY COUNT(*) DESC LIMIT 5;",
+    "hardness": "medium",
+    "sql_components": ["GROUP BY", "COUNT", "ORDER BY", "LIMIT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 15,
+    "id": "spider_pets_1_005",
     "db_id": "pets_1",
-    "question": "Find the major and age of students who do not have a cat pet.",
-    "gold_sql": "SELECT major ,  age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid  =  T2.stuid JOIN pets AS T3 ON T3.petid  =  T2.petid WHERE T3.pettype  =  'cat')"
+    "question": "List the first names of female students who own a dog along with the number of dogs each owns.",
+    "gold_sql": "SELECT s.Fname, COUNT(p.PetID) FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE s.Sex = 'F' AND p.PetType = 'dog' GROUP BY s.StuID, s.Fname;",
+    "hardness": "hard",
+    "sql_components": ["JOIN", "WHERE", "GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 16,
-    "db_id": "world_1",
-    "question": "What are the names of all the countries that became independent after 1950?",
-    "gold_sql": "SELECT Name FROM country WHERE IndepYear  >  1950"
+    "id": "spider_pets_1_006",
+    "db_id": "pets_1",
+    "question": "Find the majors that have more than 5 students, along with the average age of students in each of those majors.",
+    "gold_sql": "SELECT Major, AVG(Age) FROM Student GROUP BY Major HAVING COUNT(*) > 5;",
+    "hardness": "hard",
+    "sql_components": ["GROUP BY", "HAVING", "COUNT", "AVG"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 17,
-    "db_id": "world_1",
-    "question": "Which region is the city Kabul located in?",
-    "gold_sql": "SELECT Region FROM country AS T1 JOIN city AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Name  =  \"Kabul\""
+    "id": "spider_pets_1_007",
+    "db_id": "pets_1",
+    "question": "Find the first name and age of students who do not own a cat.",
+    "gold_sql": "SELECT Fname, Age FROM Student WHERE StuID NOT IN (SELECT s.StuID FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE p.PetType = 'cat');",
+    "hardness": "extra_hard",
+    "sql_components": ["WHERE", "SUBQUERY", "JOIN"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 18,
-    "db_id": "world_1",
-    "question": "Which language is the most popular in Aruba?",
-    "gold_sql": "SELECT T2.Language FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T1.Name  =  \"Aruba\" ORDER BY Percentage DESC LIMIT 1"
+    "id": "spider_pets_1_008",
+    "db_id": "pets_1",
+    "question": "List the first names of students who either own a pet weighing over 12 or are older than the average student age.",
+    "gold_sql": "SELECT s.Fname FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE p.weight > 12 UNION SELECT Fname FROM Student WHERE Age > (SELECT AVG(Age) FROM Student);",
+    "hardness": "extra_hard",
+    "sql_components": ["JOIN", "WHERE", "UNION", "SUBQUERY", "AVG"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 19,
-    "db_id": "world_1",
-    "question": "How many countries speak both English and Dutch?",
-    "gold_sql": "SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"English\" INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode WHERE T2.Language  =  \"Dutch\")"
+    "id": "spider_car_1_001",
+    "db_id": "car_1",
+    "question": "List all continent IDs and names.",
+    "gold_sql": "SELECT ContId, Continent FROM continents;",
+    "hardness": "easy",
+    "sql_components": ["SELECT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   },
   {
-    "id": 20,
-    "db_id": "world_1",
-    "question": "Return the country name and the numbers of languages spoken for each country that speaks at least 3 languages.",
-    "gold_sql": "SELECT COUNT(T2.Language) ,  T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code  =  T2.CountryCode GROUP BY T1.Name HAVING COUNT(*)  >  2"
+    "id": "spider_car_1_002",
+    "db_id": "car_1",
+    "question": "How many cars in the dataset have 8 cylinders?",
+    "gold_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders = 8;",
+    "hardness": "easy",
+    "sql_components": ["COUNT", "WHERE"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_003",
+    "db_id": "car_1",
+    "question": "How many countries belong to each continent? List the continent ID, continent name, and country count.",
+    "gold_sql": "SELECT c.ContId, c.Continent, COUNT(*) FROM continents AS c JOIN countries AS co ON c.ContId = co.Continent GROUP BY c.ContId, c.Continent;",
+    "hardness": "medium",
+    "sql_components": ["JOIN", "GROUP BY", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_004",
+    "db_id": "car_1",
+    "question": "What is the average weight of cars for each cylinder count, ordered by cylinder count ascending?",
+    "gold_sql": "SELECT Cylinders, AVG(Weight) FROM cars_data GROUP BY Cylinders ORDER BY Cylinders ASC;",
+    "hardness": "medium",
+    "sql_components": ["GROUP BY", "AVG", "ORDER BY"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_005",
+    "db_id": "car_1",
+    "question": "Which country has the most car makers? List the country name and maker count.",
+    "gold_sql": "SELECT co.CountryName, COUNT(*) FROM car_makers AS cm JOIN countries AS co ON cm.Country = co.CountryId GROUP BY co.CountryId, co.CountryName ORDER BY COUNT(*) DESC LIMIT 1;",
+    "hardness": "hard",
+    "sql_components": ["JOIN", "GROUP BY", "COUNT", "ORDER BY", "LIMIT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_006",
+    "db_id": "car_1",
+    "question": "Find the models of cars whose weight is below the average car weight.",
+    "gold_sql": "SELECT cn.Model FROM car_names AS cn JOIN cars_data AS cd ON cn.MakeId = cd.Id WHERE cd.Weight < (SELECT AVG(Weight) FROM cars_data);",
+    "hardness": "hard",
+    "sql_components": ["JOIN", "WHERE", "SUBQUERY", "AVG"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_007",
+    "db_id": "car_1",
+    "question": "Find the make and production year of all cars produced in the earliest year.",
+    "gold_sql": "SELECT cn.Make, cd.Year FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId WHERE cd.Year = (SELECT MIN(Year) FROM cars_data);",
+    "hardness": "extra_hard",
+    "sql_components": ["JOIN", "WHERE", "SUBQUERY", "MIN"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
+  },
+  {
+    "id": "spider_car_1_008",
+    "db_id": "car_1",
+    "question": "List the full names of car makers located in America that produce more than 2 models.",
+    "gold_sql": "SELECT cm.FullName FROM car_makers AS cm JOIN countries AS co ON cm.Country = co.CountryId JOIN continents AS c ON co.Continent = c.ContId JOIN model_list AS ml ON cm.Id = ml.Maker WHERE c.Continent = 'america' GROUP BY cm.Id, cm.FullName HAVING COUNT(ml.ModelId) > 2;",
+    "hardness": "extra_hard",
+    "sql_components": ["JOIN", "WHERE", "GROUP BY", "HAVING", "COUNT"],
+    "is_ambiguous": false,
+    "ambiguity_category": null,
+    "expected_clarification_points": []
   }
 ]

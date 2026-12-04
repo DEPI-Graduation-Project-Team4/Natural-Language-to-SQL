@@ -233,10 +233,10 @@
   {
     "id": "univ_test_022",
     "db_id": "university",
-    "question": "Which students are older than the average student age?",
-    "gold_sql": "SELECT student_id, name, age FROM students WHERE age > (SELECT AVG(age) FROM students);",
+    "question": "Which enrollments have a recorded grade below the overall average grade?",
+    "gold_sql": "SELECT e.enrollment_id, e.student_id, g.grade FROM enrollments AS e JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < (SELECT AVG(grade) FROM grades);",
     "hardness": "hard",
-    "sql_components": ["WHERE", "SUBQUERY", "AVG"],
+    "sql_components": ["JOIN", "WHERE", "SUBQUERY", "AVG"],
     "is_ambiguous": false,
     "ambiguity_category": null,
     "expected_clarification_points": []

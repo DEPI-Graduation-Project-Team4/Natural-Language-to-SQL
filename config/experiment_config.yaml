@@ -35,8 +35,8 @@ datasets:
   spider_subset: "data/spider_subset.json"
 
 dataset_hashes:
-  schema_sql: null
-  few_shot_pool: null
-  dev_set: null
-  test_set: null
-  spider_subset: null
+  schema_sql: "81b1601a3679fc82bf350ada778e846b73500b2f608d3ef52620a13207f2d521"
+  few_shot_pool: "8b29ed75230b3e990c2d89b8d620faa8313e7c519f97a1767d7d95a017691007"
+  dev_set: "22b931251897043b0b66e69f093b09e6bae3343fb788d256a8d6a1d66176db7e"
+  test_set: "36b55d812e7cfedd40d92bde9e484039c619966bd4ad40a6e5c20fc49dfdd3af"
+  spider_subset: "c9414ec69a60749c0f714e239391161ee305b33a4ced3d89407fc11e1b57ab1b"
