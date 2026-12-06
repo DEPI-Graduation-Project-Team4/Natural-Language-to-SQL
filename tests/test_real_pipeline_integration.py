@@ -1,10 +1,4 @@
-"""Runs the evaluator on the team's real data through the team's real pipeline.
 
-Only the language model is replaced by an oracle that answers from the gold SQL,
-so the real schema loader, validator and executor are exercised and no API key
-or network is needed. If the evaluator is correct, a perfect oracle must score
-100% on every answerable item. Skipped when src/pipeline.py is absent.
-"""
 import tempfile
 import unittest
 from pathlib import Path
