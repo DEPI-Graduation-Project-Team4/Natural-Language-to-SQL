@@ -1,8 +1,4 @@
-"""Tests for Member 4's evaluation code, written before the code (TDD).
 
-Every expected value here was worked out by hand. Classes named
-TestProposal... encode rules the team has not agreed yet.
-"""
 import tempfile
 import unittest
 from pathlib import Path
