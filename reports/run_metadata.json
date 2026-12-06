@@ -1,0 +1,29 @@
+{
+  "config_hash": "477fd7aac2759c711b7415fa339a75f8477c817da6ec0dfcd4a9debd0aa9064c",
+  "model_id": "gemini-3.1-flash-lite",
+  "seed": 42,
+  "git_commit": "unknown",
+  "timestamp": "2026-12-06T14:03:11+00:00",
+  "split": "final",
+  "modes": [
+    "baseline",
+    "grounded_schema",
+    "grounded"
+  ],
+  "n_items": 64,
+  "run_history": [],
+  "versions": {
+    "python": "3.11.9",
+    "sqlglot": "30.33.0",
+    "pandas": "3.0.6"
+  },
+  "clarification_reviews": {
+    "relevant": 0,
+    "scored": 0,
+    "pending": 4
+  },
+  "warnings": [
+    "No git commit found; commit the code before the final run."
+  ],
+  "cache_hits": 0
+}

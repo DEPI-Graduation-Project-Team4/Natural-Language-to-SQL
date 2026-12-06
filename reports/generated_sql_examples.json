@@ -1,0 +1,5058 @@
+[
+  {
+    "id": "univ_test_001",
+    "db_id": "university",
+    "question": "Show the IDs and names of students in the Biology department.",
+    "gold_sql": "SELECT student_id, name FROM students WHERE department = 'Biology';",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT student_id, name FROM students WHERE department = 'Biology';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2274.69,
+          "validation_exec_latency_ms": 7.75,
+          "explanation_latency_ms": 894.47,
+          "total_latency_ms": 3176.91
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT student_id, name FROM students WHERE department = 'Biology';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 5652.06,
+          "validation_exec_latency_ms": 8.2,
+          "explanation_latency_ms": 885.77,
+          "total_latency_ms": 6546.03
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT student_id, name FROM students WHERE department = 'Biology';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1386.0,
+          "validation_exec_latency_ms": 7.99,
+          "explanation_latency_ms": 1080.84,
+          "total_latency_ms": 2474.83
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_002",
+    "db_id": "university",
+    "question": "List courses that have 3 credits.",
+    "gold_sql": "SELECT course_id, course_name FROM courses WHERE credits = 3;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3818.72,
+          "validation_exec_latency_ms": 7.51,
+          "explanation_latency_ms": 1461.13,
+          "total_latency_ms": 5287.36
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2388.08,
+          "validation_exec_latency_ms": 6.96,
+          "explanation_latency_ms": 5491.65,
+          "total_latency_ms": 7886.69
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4949.86,
+          "validation_exec_latency_ms": 7.89,
+          "explanation_latency_ms": 7861.95,
+          "total_latency_ms": 12819.7
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_003",
+    "db_id": "university",
+    "question": "Find students whose age is at most 19.",
+    "gold_sql": "SELECT name, age FROM students WHERE age <= 19;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE age <= 19;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4207.21,
+          "validation_exec_latency_ms": 7.25,
+          "explanation_latency_ms": 4915.9,
+          "total_latency_ms": 9130.36
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE age <= 19;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1341.26,
+          "validation_exec_latency_ms": 7.85,
+          "explanation_latency_ms": 935.45,
+          "total_latency_ms": 2284.56
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE age <= 19;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 6573.87,
+          "validation_exec_latency_ms": 7.87,
+          "explanation_latency_ms": 21356.12,
+          "total_latency_ms": 27937.86
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_004",
+    "db_id": "university",
+    "question": "Show enrollments made after June 15, 2026.",
+    "gold_sql": "SELECT enrollment_id, student_id, course_id, enrollment_date FROM enrollments WHERE enrollment_date > '2026-06-15';",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT * FROM enrollments WHERE enrollment_date > '2026-06-15';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1221.97,
+          "validation_exec_latency_ms": 8.07,
+          "explanation_latency_ms": 14915.81,
+          "total_latency_ms": 16145.85
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT * FROM enrollments WHERE enrollment_date > '2026-06-15';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 961.95,
+          "validation_exec_latency_ms": 7.9,
+          "explanation_latency_ms": 930.46,
+          "total_latency_ms": 1900.31
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT * FROM enrollments WHERE enrollment_date > '2026-06-15';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2065.42,
+          "validation_exec_latency_ms": 7.88,
+          "explanation_latency_ms": 6301.11,
+          "total_latency_ms": 8374.41
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_005",
+    "db_id": "university",
+    "question": "Find grades below 70.",
+    "gold_sql": "SELECT grade_id, enrollment_id, grade FROM grades WHERE grade < 70;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT grade FROM grades WHERE grade < 70;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1741.36,
+          "validation_exec_latency_ms": 7.81,
+          "explanation_latency_ms": 4108.06,
+          "total_latency_ms": 5857.23
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT grade FROM grades WHERE grade < 70;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2376.05,
+          "validation_exec_latency_ms": 7.75,
+          "explanation_latency_ms": 2190.44,
+          "total_latency_ms": 4574.24
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT grade FROM grades WHERE grade < 70;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 21146.89,
+          "validation_exec_latency_ms": 8.15,
+          "explanation_latency_ms": 1768.91,
+          "total_latency_ms": 22923.95
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_006",
+    "db_id": "university",
+    "question": "How many courses are listed?",
+    "gold_sql": "SELECT COUNT(*) AS course_count FROM courses;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1044.31,
+          "validation_exec_latency_ms": 7.51,
+          "explanation_latency_ms": 1764.78,
+          "total_latency_ms": 2816.6
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1006.55,
+          "validation_exec_latency_ms": 7.38,
+          "explanation_latency_ms": 9259.0,
+          "total_latency_ms": 10272.93
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1014.1,
+          "validation_exec_latency_ms": 7.63,
+          "explanation_latency_ms": 19967.72,
+          "total_latency_ms": 20989.45
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_007",
+    "db_id": "university",
+    "question": "What is the average number of credits per course?",
+    "gold_sql": "SELECT AVG(credits) AS average_credits FROM courses;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(credits) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1132.24,
+          "validation_exec_latency_ms": 7.58,
+          "explanation_latency_ms": 1194.79,
+          "total_latency_ms": 2334.61
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(credits) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1777.26,
+          "validation_exec_latency_ms": 7.49,
+          "explanation_latency_ms": 831.6,
+          "total_latency_ms": 2616.35
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(credits) FROM courses;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1983.2,
+          "validation_exec_latency_ms": 7.63,
+          "explanation_latency_ms": 1879.68,
+          "total_latency_ms": 3870.51
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_008",
+    "db_id": "university",
+    "question": "What is the lowest grade recorded?",
+    "gold_sql": "SELECT MIN(grade) AS lowest_grade FROM grades;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT MIN(grade) FROM grades;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 817.04,
+          "validation_exec_latency_ms": 7.63,
+          "explanation_latency_ms": 2484.83,
+          "total_latency_ms": 3309.5
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT MIN(grade) FROM grades;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2795.91,
+          "validation_exec_latency_ms": 7.77,
+          "explanation_latency_ms": 867.53,
+          "total_latency_ms": 3671.21
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT MIN(grade) FROM grades;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1057.99,
+          "validation_exec_latency_ms": 7.42,
+          "explanation_latency_ms": 784.88,
+          "total_latency_ms": 1850.29
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_009",
+    "db_id": "university",
+    "question": "List the five courses with the fewest credits first.",
+    "gold_sql": "SELECT course_name, credits FROM courses ORDER BY credits ASC, course_name ASC LIMIT 5;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name, credits FROM courses ORDER BY credits ASC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1522.12,
+          "validation_exec_latency_ms": 7.99,
+          "explanation_latency_ms": 1223.34,
+          "total_latency_ms": 2753.45
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name, credits FROM courses ORDER BY credits ASC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 883.47,
+          "validation_exec_latency_ms": 8.04,
+          "explanation_latency_ms": 870.49,
+          "total_latency_ms": 1762.0
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name, credits FROM courses ORDER BY credits ASC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1114.08,
+          "validation_exec_latency_ms": 7.85,
+          "explanation_latency_ms": 9020.35,
+          "total_latency_ms": 10142.28
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_010",
+    "db_id": "university",
+    "question": "Find students in Engineering older than 20, ordered by age.",
+    "gold_sql": "SELECT name, age FROM students WHERE department = 'Engineering' AND age > 20 ORDER BY age ASC;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE department = 'Engineering' AND age > 20 ORDER BY age;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1982.73,
+          "validation_exec_latency_ms": 8.24,
+          "explanation_latency_ms": 1192.14,
+          "total_latency_ms": 3183.11
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE department = 'Engineering' AND age > 20 ORDER BY age;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1015.62,
+          "validation_exec_latency_ms": 7.97,
+          "explanation_latency_ms": 32406.45,
+          "total_latency_ms": 33430.04
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM students WHERE department = 'Engineering' AND age > 20 ORDER BY age;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 45544.59,
+          "validation_exec_latency_ms": 7.95,
+          "explanation_latency_ms": 1530.38,
+          "total_latency_ms": 47082.92
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_011",
+    "db_id": "university",
+    "question": "Show each enrollment ID with its grade, if one is recorded.",
+    "gold_sql": "SELECT e.enrollment_id, g.grade FROM enrollments AS e LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT e.enrollment_id, g.grade FROM enrollments AS e LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2625.63,
+          "validation_exec_latency_ms": 8.25,
+          "explanation_latency_ms": 14107.98,
+          "total_latency_ms": 16741.86
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT e.enrollment_id, g.grade FROM enrollments AS e LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1005.25,
+          "validation_exec_latency_ms": 8.43,
+          "explanation_latency_ms": 2004.83,
+          "total_latency_ms": 3018.51
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT e.enrollment_id, g.grade FROM enrollments AS e LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 65894.95,
+          "validation_exec_latency_ms": 10.96,
+          "explanation_latency_ms": 35834.55,
+          "total_latency_ms": 101740.46
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_012",
+    "db_id": "university",
+    "question": "List students enrolled in Introduction to Programming.",
+    "gold_sql": "SELECT s.student_id, s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Introduction to Programming';",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Introduction to Programming';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 9344.07,
+          "validation_exec_latency_ms": 10.87,
+          "explanation_latency_ms": 1516.89,
+          "total_latency_ms": 10871.83
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Introduction to Programming';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 33505.58,
+          "validation_exec_latency_ms": 10.48,
+          "explanation_latency_ms": 4252.36,
+          "total_latency_ms": 37768.42
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Introduction to Programming';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 28870.63,
+          "validation_exec_latency_ms": 10.47,
+          "explanation_latency_ms": 30587.44,
+          "total_latency_ms": 59468.54
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_013",
+    "db_id": "university",
+    "question": "Show each student's name and their enrollment dates.",
+    "gold_sql": "SELECT s.name, e.enrollment_date FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, e.enrollment_date FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1023.53,
+          "validation_exec_latency_ms": 9.85,
+          "explanation_latency_ms": 81592.62,
+          "total_latency_ms": 82626.0
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, e.enrollment_date FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3828.49,
+          "validation_exec_latency_ms": 7.53,
+          "explanation_latency_ms": 1930.84,
+          "total_latency_ms": 5766.86
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, e.enrollment_date FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1474.1,
+          "validation_exec_latency_ms": 8.5,
+          "explanation_latency_ms": 23793.04,
+          "total_latency_ms": 25275.64
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_014",
+    "db_id": "university",
+    "question": "Show students who have a recorded grade below 75, with the grade.",
+    "gold_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < 75;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < 75;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 12822.51,
+          "validation_exec_latency_ms": 9.22,
+          "explanation_latency_ms": 1269.19,
+          "total_latency_ms": 14100.92
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < 75;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1193.89,
+          "validation_exec_latency_ms": 9.3,
+          "explanation_latency_ms": 1932.58,
+          "total_latency_ms": 3135.77
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < 75;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4343.09,
+          "validation_exec_latency_ms": 8.97,
+          "explanation_latency_ms": 1709.16,
+          "total_latency_ms": 6061.22
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_015",
+    "db_id": "university",
+    "question": "How many courses does each student take?",
+    "gold_sql": "SELECT s.student_id, s.name, COUNT(e.course_id) AS course_count FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id GROUP BY s.student_id, s.name;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, COUNT(e.course_id) AS course_count FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 5501.92,
+          "validation_exec_latency_ms": 11.44,
+          "explanation_latency_ms": 3370.95,
+          "total_latency_ms": 8884.31
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, COUNT(e.course_id) AS course_count FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4531.6,
+          "validation_exec_latency_ms": 12.15,
+          "explanation_latency_ms": 967.66,
+          "total_latency_ms": 5511.41
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, COUNT(e.course_id) AS course_count FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 8714.02,
+          "validation_exec_latency_ms": 13.67,
+          "explanation_latency_ms": 5743.4,
+          "total_latency_ms": 14471.09
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_016",
+    "db_id": "university",
+    "question": "How many students are enrolled in each course?",
+    "gold_sql": "SELECT c.course_id, c.course_name, COUNT(e.student_id) AS student_count FROM courses AS c LEFT JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, COUNT(e.student_id) AS student_count FROM courses AS c LEFT JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1480.76,
+          "validation_exec_latency_ms": 10.22,
+          "explanation_latency_ms": 2328.35,
+          "total_latency_ms": 3819.33
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, COUNT(e.student_id) AS student_count FROM courses AS c LEFT JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1317.75,
+          "validation_exec_latency_ms": 8.48,
+          "explanation_latency_ms": 1050.39,
+          "total_latency_ms": 2376.62
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, COUNT(e.student_id) AS student_count FROM courses AS c LEFT JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2155.38,
+          "validation_exec_latency_ms": 9.06,
+          "explanation_latency_ms": 943.17,
+          "total_latency_ms": 3107.61
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_017",
+    "db_id": "university",
+    "question": "What is the average grade for each course?",
+    "gold_sql": "SELECT c.course_id, c.course_name, AVG(g.grade) AS average_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS average_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 37654.73,
+          "validation_exec_latency_ms": 9.89,
+          "explanation_latency_ms": 1497.69,
+          "total_latency_ms": 39162.31
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS average_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3178.88,
+          "validation_exec_latency_ms": 9.14,
+          "explanation_latency_ms": 820.96,
+          "total_latency_ms": 4008.98
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS average_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2808.34,
+          "validation_exec_latency_ms": 8.04,
+          "explanation_latency_ms": 1189.21,
+          "total_latency_ms": 4005.59
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_018",
+    "db_id": "university",
+    "question": "Which departments have at least four students?",
+    "gold_sql": "SELECT department, COUNT(*) AS student_count FROM students GROUP BY department HAVING COUNT(*) >= 4;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT department FROM students GROUP BY department HAVING COUNT(student_id) >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "aggregation_grouping",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2838.6,
+          "validation_exec_latency_ms": 8.01,
+          "explanation_latency_ms": 702.08,
+          "total_latency_ms": 3548.69
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT department FROM students GROUP BY department HAVING COUNT(*) >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3657.68,
+          "validation_exec_latency_ms": 7.13,
+          "explanation_latency_ms": 1578.48,
+          "total_latency_ms": 5243.29
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT department FROM students GROUP BY department HAVING COUNT(*) >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1994.19,
+          "validation_exec_latency_ms": 7.83,
+          "explanation_latency_ms": 1534.13,
+          "total_latency_ms": 3536.15
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_019",
+    "db_id": "university",
+    "question": "Show courses with more than one student enrolled.",
+    "gold_sql": "SELECT c.course_name, COUNT(e.student_id) AS student_count FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name HAVING COUNT(e.student_id) > 1;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id HAVING COUNT(e.student_id) > 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "aggregation_grouping",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1441.05,
+          "validation_exec_latency_ms": 8.76,
+          "explanation_latency_ms": 816.73,
+          "total_latency_ms": 2266.54
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name HAVING COUNT(e.student_id) > 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4248.66,
+          "validation_exec_latency_ms": 7.57,
+          "explanation_latency_ms": 2575.93,
+          "total_latency_ms": 6832.16
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name HAVING COUNT(e.student_id) > 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 6331.13,
+          "validation_exec_latency_ms": 7.75,
+          "explanation_latency_ms": 18347.06,
+          "total_latency_ms": 24685.94
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_020",
+    "db_id": "university",
+    "question": "Which students are enrolled in a course with at least 4 credits?",
+    "gold_sql": "SELECT student_id, name FROM students WHERE student_id IN (SELECT e.student_id FROM enrollments AS e JOIN courses AS c ON e.course_id = c.course_id WHERE c.credits >= 4);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.credits >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 874.57,
+          "validation_exec_latency_ms": 8.95,
+          "explanation_latency_ms": 1715.69,
+          "total_latency_ms": 2599.21
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.credits >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2328.01,
+          "validation_exec_latency_ms": 8.5,
+          "explanation_latency_ms": 1513.28,
+          "total_latency_ms": 3849.79
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.credits >= 4;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1143.48,
+          "validation_exec_latency_ms": 7.71,
+          "explanation_latency_ms": 1007.71,
+          "total_latency_ms": 2158.9
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_021",
+    "db_id": "university",
+    "question": "Which courses have at least one enrollment?",
+    "gold_sql": "SELECT course_id, course_name FROM courses WHERE course_id IN (SELECT course_id FROM enrollments);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4883.03,
+          "validation_exec_latency_ms": 8.15,
+          "explanation_latency_ms": 1562.45,
+          "total_latency_ms": 6453.63
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1055.91,
+          "validation_exec_latency_ms": 7.14,
+          "explanation_latency_ms": 1338.31,
+          "total_latency_ms": 2401.36
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1551.05,
+          "validation_exec_latency_ms": 8.1,
+          "explanation_latency_ms": 984.2,
+          "total_latency_ms": 2543.35
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_022",
+    "db_id": "university",
+    "question": "Which enrollments have a recorded grade below the overall average grade?",
+    "gold_sql": "SELECT e.enrollment_id, e.student_id, g.grade FROM enrollments AS e JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade < (SELECT AVG(grade) FROM grades);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT enrollment_id FROM grades WHERE grade < (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 10634.18,
+          "validation_exec_latency_ms": 8.26,
+          "explanation_latency_ms": 722.8,
+          "total_latency_ms": 11365.24
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT enrollment_id FROM grades WHERE grade < (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 23196.01,
+          "validation_exec_latency_ms": 8.14,
+          "explanation_latency_ms": 2367.88,
+          "total_latency_ms": 25572.03
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT enrollment_id FROM grades WHERE grade < (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1970.53,
+          "validation_exec_latency_ms": 25.5,
+          "explanation_latency_ms": 738.74,
+          "total_latency_ms": 2734.77
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_023",
+    "db_id": "university",
+    "question": "Which courses have more credits than the average course?",
+    "gold_sql": "SELECT course_id, course_name, credits FROM courses WHERE credits > (SELECT AVG(credits) FROM courses);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits > (SELECT AVG(credits) FROM courses);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 912.84,
+          "validation_exec_latency_ms": 8.26,
+          "explanation_latency_ms": 899.06,
+          "total_latency_ms": 1820.16
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits > (SELECT AVG(credits) FROM courses);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1438.27,
+          "validation_exec_latency_ms": 8.18,
+          "explanation_latency_ms": 1522.79,
+          "total_latency_ms": 2969.24
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT course_name FROM courses WHERE credits > (SELECT AVG(credits) FROM courses);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1377.56,
+          "validation_exec_latency_ms": 7.35,
+          "explanation_latency_ms": 2559.37,
+          "total_latency_ms": 3944.28
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_024",
+    "db_id": "university",
+    "question": "List the names of students who are either in the Physics department or earned a grade of at least 90.",
+    "gold_sql": "SELECT name FROM students WHERE department = 'Physics' UNION SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE g.grade >= 90;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE s.department = 'Physics' OR g.grade >= 90;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2773.05,
+          "validation_exec_latency_ms": 8.08,
+          "explanation_latency_ms": 5019.46,
+          "total_latency_ms": 7800.59
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE s.department = 'Physics' OR g.grade >= 90;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1335.54,
+          "validation_exec_latency_ms": 9.0,
+          "explanation_latency_ms": 1290.55,
+          "total_latency_ms": 2635.09
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s LEFT JOIN enrollments AS e ON s.student_id = e.student_id LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id WHERE s.department = 'Physics' OR g.grade >= 90;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1219.93,
+          "validation_exec_latency_ms": 8.9,
+          "explanation_latency_ms": 1905.35,
+          "total_latency_ms": 3134.18
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_025",
+    "db_id": "university",
+    "question": "List courses whose average recorded grade is above 85, ordered from highest to lowest average grade.",
+    "gold_sql": "SELECT c.course_name, AVG(g.grade) AS average_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name HAVING AVG(g.grade) > 85 ORDER BY average_grade DESC;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name HAVING AVG(g.grade) > 85 ORDER BY avg_grade DESC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3859.71,
+          "validation_exec_latency_ms": 8.51,
+          "explanation_latency_ms": 3096.98,
+          "total_latency_ms": 6965.2
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name HAVING AVG(g.grade) > 85 ORDER BY avg_grade DESC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1167.01,
+          "validation_exec_latency_ms": 9.26,
+          "explanation_latency_ms": 911.79,
+          "total_latency_ms": 2088.06
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name HAVING AVG(g.grade) > 85 ORDER BY avg_grade DESC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 6066.0,
+          "validation_exec_latency_ms": 9.55,
+          "explanation_latency_ms": 1140.4,
+          "total_latency_ms": 7215.95
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_026",
+    "db_id": "university",
+    "question": "Find the IDs and names of courses that have no students enrolled.",
+    "gold_sql": "SELECT course_id, course_name FROM courses EXCEPT SELECT c.course_id, c.course_name FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT course_id, course_name FROM courses WHERE course_id NOT IN (SELECT course_id FROM enrollments);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3084.75,
+          "validation_exec_latency_ms": 7.67,
+          "explanation_latency_ms": 1070.01,
+          "total_latency_ms": 4162.43
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT course_id, course_name FROM courses WHERE course_id NOT IN (SELECT course_id FROM enrollments);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 802.34,
+          "validation_exec_latency_ms": 8.52,
+          "explanation_latency_ms": 1460.34,
+          "total_latency_ms": 2271.2
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT course_id, course_name FROM courses WHERE course_id NOT IN (SELECT course_id FROM enrollments);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 961.7,
+          "validation_exec_latency_ms": 8.41,
+          "explanation_latency_ms": 1320.67,
+          "total_latency_ms": 2290.78
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_027",
+    "db_id": "university",
+    "question": "List the names of students who are both older than 20 and enrolled in a course worth 3 credits.",
+    "gold_sql": "SELECT name FROM students WHERE age > 20 INTERSECT SELECT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.credits = 3;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE s.age > 20 AND c.credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3061.55,
+          "validation_exec_latency_ms": 8.91,
+          "explanation_latency_ms": 693.31,
+          "total_latency_ms": 3763.77
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE s.age > 20 AND c.credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 965.18,
+          "validation_exec_latency_ms": 7.95,
+          "explanation_latency_ms": 5115.21,
+          "total_latency_ms": 6088.34
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id WHERE s.age > 20 AND c.credits = 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1292.76,
+          "validation_exec_latency_ms": 8.39,
+          "explanation_latency_ms": 1699.56,
+          "total_latency_ms": 3000.71
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_028",
+    "db_id": "university",
+    "question": "Which students have an average recorded grade above 85 across their enrolled courses, and what is their average grade?",
+    "gold_sql": "SELECT s.student_id, s.name, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING AVG(g.grade) > 85 ORDER BY average_grade DESC, s.name ASC;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING AVG(g.grade) > 85;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 943.35,
+          "validation_exec_latency_ms": 9.24,
+          "explanation_latency_ms": 762.92,
+          "total_latency_ms": 1715.51
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING AVG(g.grade) > 85;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1282.97,
+          "validation_exec_latency_ms": 9.24,
+          "explanation_latency_ms": 17194.52,
+          "total_latency_ms": 18486.73
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING AVG(g.grade) > 85;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "filtering_sorting",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 9577.87,
+          "validation_exec_latency_ms": 8.33,
+          "explanation_latency_ms": 765.87,
+          "total_latency_ms": 10352.07
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_029",
+    "db_id": "university",
+    "question": "Find the students who are the oldest in their respective departments.",
+    "gold_sql": "SELECT s.student_id, s.name, s.department, s.age FROM students AS s WHERE s.age = (SELECT MAX(s2.age) FROM students AS s2 WHERE s2.department = s.department);",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, s.department, s.age FROM students AS s WHERE s.age = (SELECT MAX(age) FROM students WHERE department = s.department);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 9354.8,
+          "validation_exec_latency_ms": 9.07,
+          "explanation_latency_ms": 4064.57,
+          "total_latency_ms": 13428.44
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, s.department, s.age FROM students AS s WHERE s.age = (SELECT MAX(age) FROM students WHERE department = s.department);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 974.36,
+          "validation_exec_latency_ms": 9.17,
+          "explanation_latency_ms": 1023.24,
+          "total_latency_ms": 2006.77
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, s.department, s.age FROM students AS s WHERE s.age = (SELECT MAX(age) FROM students WHERE department = s.department);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1080.53,
+          "validation_exec_latency_ms": 8.22,
+          "explanation_latency_ms": 1112.75,
+          "total_latency_ms": 2201.5
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_030",
+    "db_id": "university",
+    "question": "Which departments have an average recorded student grade higher than the overall average grade across all enrollments?",
+    "gold_sql": "SELECT s.department, AVG(g.grade) AS dept_avg_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.department HAVING AVG(g.grade) > (SELECT AVG(grade) FROM grades);",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.department FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.department HAVING AVG(g.grade) > (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1249.35,
+          "validation_exec_latency_ms": 9.41,
+          "explanation_latency_ms": 5287.16,
+          "total_latency_ms": 6545.92
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.department FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.department HAVING AVG(g.grade) > (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1112.05,
+          "validation_exec_latency_ms": 8.5,
+          "explanation_latency_ms": 713.77,
+          "total_latency_ms": 1834.32
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.department FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.department HAVING AVG(g.grade) > (SELECT AVG(grade) FROM grades);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "projection_mismatch",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1154.33,
+          "validation_exec_latency_ms": 9.77,
+          "explanation_latency_ms": 1288.95,
+          "total_latency_ms": 2453.05
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_031",
+    "db_id": "university",
+    "question": "Find the IDs and names of enrolled students who have never received a grade below 80.",
+    "gold_sql": "SELECT DISTINCT s.student_id, s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id WHERE s.student_id NOT IN (SELECT e2.student_id FROM enrollments AS e2 JOIN grades AS g2 ON e2.enrollment_id = g2.enrollment_id WHERE g2.grade < 80);",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.student_id, s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING MIN(g.grade) >= 80;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1086.13,
+          "validation_exec_latency_ms": 9.58,
+          "explanation_latency_ms": 826.17,
+          "total_latency_ms": 1921.88
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.student_id, s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING MIN(g.grade) >= 80;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2036.85,
+          "validation_exec_latency_ms": 9.18,
+          "explanation_latency_ms": 1056.28,
+          "total_latency_ms": 3102.31
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.student_id, s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name HAVING MIN(g.grade) >= 80;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4861.27,
+          "validation_exec_latency_ms": 9.21,
+          "explanation_latency_ms": 9284.91,
+          "total_latency_ms": 14155.39
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_032",
+    "db_id": "university",
+    "question": "List the top 5 students by total enrolled credits along with their average recorded grade.",
+    "gold_sql": "SELECT s.student_id, s.name, SUM(c.credits) AS total_credits, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id LEFT JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name ORDER BY total_credits DESC, average_grade DESC LIMIT 5;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, SUM(c.credits) AS total_credits, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id ORDER BY total_credits DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 17974.07,
+          "validation_exec_latency_ms": 9.6,
+          "explanation_latency_ms": 1119.71,
+          "total_latency_ms": 19103.38
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, SUM(c.credits) AS total_credits, AVG(g.grade) AS average_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id ORDER BY total_credits DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1106.55,
+          "validation_exec_latency_ms": 9.78,
+          "explanation_latency_ms": 866.8,
+          "total_latency_ms": 1983.13
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, SUM(c.credits) AS total_credits, AVG(g.grade) AS avg_grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN courses AS c ON e.course_id = c.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id ORDER BY total_credits DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1683.17,
+          "validation_exec_latency_ms": 9.97,
+          "explanation_latency_ms": 2599.36,
+          "total_latency_ms": 4292.5
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_033",
+    "db_id": "university",
+    "question": "What is each student's GPA?",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS gpa FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 831.02,
+          "validation_exec_latency_ms": 9.03,
+          "explanation_latency_ms": 853.3,
+          "total_latency_ms": 1693.35
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS gpa FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1170.81,
+          "validation_exec_latency_ms": 9.02,
+          "explanation_latency_ms": 1391.01,
+          "total_latency_ms": 2570.84
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, AVG(g.grade) AS gpa FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY s.student_id, s.name;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 890.75,
+          "validation_exec_latency_ms": 8.99,
+          "explanation_latency_ms": 770.63,
+          "total_latency_ms": 1670.37
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_034",
+    "db_id": "university",
+    "question": "Which courses are the most difficult?",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id, c.course_name ORDER BY avg_grade ASC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1897.22,
+          "validation_exec_latency_ms": 9.5,
+          "explanation_latency_ms": 3414.13,
+          "total_latency_ms": 5320.85
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT c.course_name, AVG(g.grade) AS avg_grade FROM courses AS c JOIN enrollments AS e ON c.course_id = e.course_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id GROUP BY c.course_id ORDER BY avg_grade ASC LIMIT 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1074.58,
+          "validation_exec_latency_ms": 8.35,
+          "explanation_latency_ms": 950.95,
+          "total_latency_ms": 2033.88
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ambiguous",
+        "generated_sql": null,
+        "clarification_question": "How do you define 'most difficult'? Are you referring to the courses with the lowest average grade?",
+        "error_message": null,
+        "verdict": {
+          "outcome": "true_positive",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 990.8,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 990.8
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_035",
+    "db_id": "university",
+    "question": "Which professor teaches each course?",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "syntax_error",
+        "generated_sql": null,
+        "clarification_question": null,
+        "error_message": "SQL query is empty or missing.",
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1033.68,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 1033.68
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "syntax_error",
+        "generated_sql": null,
+        "clarification_question": null,
+        "error_message": "SQL query is empty or missing.",
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2654.86,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 2654.86
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ambiguous",
+        "generated_sql": null,
+        "clarification_question": "The provided database schema does not contain information about professors or their assignments to courses.",
+        "error_message": null,
+        "verdict": {
+          "outcome": "true_positive",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1045.87,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 1045.87
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_036",
+    "db_id": "university",
+    "question": "Which classroom building are Biology courses held in?",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "syntax_error",
+        "generated_sql": null,
+        "clarification_question": null,
+        "error_message": "SQL query is empty or missing.",
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1341.13,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 1341.13
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT NULL;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1159.74,
+          "validation_exec_latency_ms": 6.33,
+          "explanation_latency_ms": 1329.61,
+          "total_latency_ms": 2495.68
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ambiguous",
+        "generated_sql": null,
+        "clarification_question": "The provided database schema does not contain information about classroom buildings or course locations.",
+        "error_message": null,
+        "verdict": {
+          "outcome": "true_positive",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 854.97,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 854.97
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_037",
+    "db_id": "university",
+    "question": "Show the enrollments for Nasser.",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT e.* FROM enrollments AS e JOIN students AS s ON e.student_id = s.student_id WHERE s.name = 'Nasser';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 842.83,
+          "validation_exec_latency_ms": 8.59,
+          "explanation_latency_ms": 839.88,
+          "total_latency_ms": 1691.3
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT e.* FROM enrollments AS e JOIN students AS s ON e.student_id = s.student_id WHERE s.name LIKE '%Nasser%';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1497.92,
+          "validation_exec_latency_ms": 8.67,
+          "explanation_latency_ms": 1048.54,
+          "total_latency_ms": 2555.13
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT e.* FROM enrollments AS e JOIN students AS s ON e.student_id = s.student_id WHERE s.name LIKE '%Nasser%';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1485.79,
+          "validation_exec_latency_ms": 8.79,
+          "explanation_latency_ms": 1034.78,
+          "total_latency_ms": 2529.36
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_038",
+    "db_id": "university",
+    "question": "What is the average grade for Calculus?",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(g.grade) FROM grades AS g JOIN enrollments AS e ON g.enrollment_id = e.enrollment_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Calculus';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 936.23,
+          "validation_exec_latency_ms": 8.86,
+          "explanation_latency_ms": 1153.69,
+          "total_latency_ms": 2098.78
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(g.grade) FROM grades AS g JOIN enrollments AS e ON g.enrollment_id = e.enrollment_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Calculus';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 5328.99,
+          "validation_exec_latency_ms": 8.76,
+          "explanation_latency_ms": 880.0,
+          "total_latency_ms": 6217.75
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT AVG(g.grade) FROM grades AS g JOIN enrollments AS e ON g.enrollment_id = e.enrollment_id JOIN courses AS c ON e.course_id = c.course_id WHERE c.course_name = 'Calculus';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1648.47,
+          "validation_exec_latency_ms": 7.75,
+          "explanation_latency_ms": 831.99,
+          "total_latency_ms": 2488.21
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_039",
+    "db_id": "university",
+    "question": "Show each student's grade.",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 17971.9,
+          "validation_exec_latency_ms": 8.67,
+          "explanation_latency_ms": 17331.18,
+          "total_latency_ms": 35311.75
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4983.09,
+          "validation_exec_latency_ms": 8.52,
+          "explanation_latency_ms": 903.05,
+          "total_latency_ms": 5894.66
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT s.name, g.grade FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id JOIN grades AS g ON e.enrollment_id = g.enrollment_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1229.23,
+          "validation_exec_latency_ms": 8.52,
+          "explanation_latency_ms": 830.49,
+          "total_latency_ms": 2068.24
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "univ_test_040",
+    "db_id": "university",
+    "question": "List all students enrolled this semester.",
+    "gold_sql": null,
+    "hardness": null,
+    "is_ambiguous": true,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1044.48,
+          "validation_exec_latency_ms": 8.17,
+          "explanation_latency_ms": 763.18,
+          "total_latency_ms": 1815.83
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT s.name FROM students AS s JOIN enrollments AS e ON s.student_id = e.student_id WHERE e.enrollment_date LIKE '2026%';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "false_negative",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "ambiguity_failure",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 879.05,
+          "validation_exec_latency_ms": 8.06,
+          "explanation_latency_ms": 27154.32,
+          "total_latency_ms": 28041.43
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ambiguous",
+        "generated_sql": null,
+        "clarification_question": "Could you please specify the date range or the specific semester you are referring to?",
+        "error_message": null,
+        "verdict": {
+          "outcome": "true_positive",
+          "syntax_validity": false,
+          "schema_compliance": false,
+          "execution_success": false,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 982.04,
+          "validation_exec_latency_ms": 0.0,
+          "explanation_latency_ms": 0.0,
+          "total_latency_ms": 982.04
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_001",
+    "db_id": "concert_singer",
+    "question": "How many singers are there?",
+    "gold_sql": "SELECT COUNT(*) FROM singer;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM singer;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1813.61,
+          "validation_exec_latency_ms": 7.5,
+          "explanation_latency_ms": 750.8,
+          "total_latency_ms": 2571.91
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM singer;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1425.08,
+          "validation_exec_latency_ms": 7.39,
+          "explanation_latency_ms": 809.39,
+          "total_latency_ms": 2241.86
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM singer;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1892.88,
+          "validation_exec_latency_ms": 7.49,
+          "explanation_latency_ms": 19736.44,
+          "total_latency_ms": 21636.81
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_002",
+    "db_id": "concert_singer",
+    "question": "List the names and countries of singers who are older than 30.",
+    "gold_sql": "SELECT Name, Country FROM singer WHERE Age > 30;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT name, country FROM singer WHERE age > 30;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1420.6,
+          "validation_exec_latency_ms": 7.93,
+          "explanation_latency_ms": 763.19,
+          "total_latency_ms": 2191.72
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Name, Country FROM singer WHERE Age > 30;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1021.24,
+          "validation_exec_latency_ms": 7.98,
+          "explanation_latency_ms": 2783.22,
+          "total_latency_ms": 3812.44
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Name, Country FROM singer WHERE Age > 30;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 837.28,
+          "validation_exec_latency_ms": 7.98,
+          "explanation_latency_ms": 796.76,
+          "total_latency_ms": 1642.02
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_003",
+    "db_id": "concert_singer",
+    "question": "Show each country and the number of singers from that country.",
+    "gold_sql": "SELECT Country, COUNT(*) FROM singer GROUP BY Country;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT country, COUNT(*) FROM singer GROUP BY country;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 796.81,
+          "validation_exec_latency_ms": 7.74,
+          "explanation_latency_ms": 898.1,
+          "total_latency_ms": 1702.65
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT country, COUNT(*) FROM singer GROUP BY country;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1566.35,
+          "validation_exec_latency_ms": 7.86,
+          "explanation_latency_ms": 1368.37,
+          "total_latency_ms": 2942.58
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Country, COUNT(*) FROM singer GROUP BY Country;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 824.24,
+          "validation_exec_latency_ms": 7.76,
+          "explanation_latency_ms": 965.24,
+          "total_latency_ms": 1797.24
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_004",
+    "db_id": "concert_singer",
+    "question": "List the names and capacities of the 3 stadiums with the largest capacity, ordered from highest to lowest.",
+    "gold_sql": "SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 3;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT name, capacity FROM stadium ORDER BY capacity DESC LIMIT 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1179.9,
+          "validation_exec_latency_ms": 7.92,
+          "explanation_latency_ms": 11032.06,
+          "total_latency_ms": 12219.88
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 9568.38,
+          "validation_exec_latency_ms": 7.94,
+          "explanation_latency_ms": 18263.98,
+          "total_latency_ms": 27840.3
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Name, Capacity FROM stadium ORDER BY Capacity DESC LIMIT 3;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1476.84,
+          "validation_exec_latency_ms": 8.05,
+          "explanation_latency_ms": 9234.51,
+          "total_latency_ms": 10719.4
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_005",
+    "db_id": "concert_singer",
+    "question": "Show the concert names and the number of singers performing in each concert.",
+    "gold_sql": "SELECT c.concert_Name, COUNT(sc.Singer_ID) FROM concert AS c JOIN singer_in_concert AS sc ON c.concert_ID = sc.concert_ID GROUP BY c.concert_ID, c.concert_Name;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.concert_name, COUNT(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_id = T2.concert_id GROUP BY T1.concert_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 962.48,
+          "validation_exec_latency_ms": 8.56,
+          "explanation_latency_ms": 2070.18,
+          "total_latency_ms": 3041.22
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.concert_Name, COUNT(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID = T2.concert_ID GROUP BY T1.concert_ID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1272.69,
+          "validation_exec_latency_ms": 8.42,
+          "explanation_latency_ms": 20943.76,
+          "total_latency_ms": 22224.87
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.concert_Name, COUNT(*) FROM concert AS T1 JOIN singer_in_concert AS T2 ON T1.concert_ID = T2.concert_ID GROUP BY T1.concert_ID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2723.45,
+          "validation_exec_latency_ms": 7.63,
+          "explanation_latency_ms": 1005.25,
+          "total_latency_ms": 3736.33
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_006",
+    "db_id": "concert_singer",
+    "question": "Find the names of stadiums that have never hosted a concert.",
+    "gold_sql": "SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT name FROM stadium WHERE stadium_id NOT IN (SELECT stadium_id FROM concert);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3484.6,
+          "validation_exec_latency_ms": 7.73,
+          "explanation_latency_ms": 1140.89,
+          "total_latency_ms": 4633.22
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 978.08,
+          "validation_exec_latency_ms": 7.46,
+          "explanation_latency_ms": 2264.58,
+          "total_latency_ms": 3250.12
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Name FROM stadium WHERE Stadium_ID NOT IN (SELECT Stadium_ID FROM concert);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1050.04,
+          "validation_exec_latency_ms": 7.61,
+          "explanation_latency_ms": 888.13,
+          "total_latency_ms": 1945.78
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_007",
+    "db_id": "concert_singer",
+    "question": "Find the names of singers who performed in both 2014 and 2015.",
+    "gold_sql": "SELECT s.Name FROM singer AS s JOIN singer_in_concert AS sc ON s.Singer_ID = sc.Singer_ID JOIN concert AS c ON sc.concert_ID = c.concert_ID WHERE c.Year = '2014' INTERSECT SELECT s.Name FROM singer AS s JOIN singer_in_concert AS sc ON s.Singer_ID = sc.Singer_ID JOIN concert AS c ON sc.concert_ID = c.concert_ID WHERE c.Year = '2015';",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = 2014 INTERSECT SELECT T1.name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.singer_id = T2.singer_id JOIN concert AS T3 ON T2.concert_id = T3.concert_id WHERE T3.year = 2015;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 993.7,
+          "validation_exec_latency_ms": 10.59,
+          "explanation_latency_ms": 845.67,
+          "total_latency_ms": 1849.96
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = '2014' INTERSECT SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = '2015';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 2626.53,
+          "validation_exec_latency_ms": 9.42,
+          "explanation_latency_ms": 4812.72,
+          "total_latency_ms": 7448.67
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = '2014' INTERSECT SELECT T1.Name FROM singer AS T1 JOIN singer_in_concert AS T2 ON T1.Singer_ID = T2.Singer_ID JOIN concert AS T3 ON T2.concert_ID = T3.concert_ID WHERE T3.Year = '2015';",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 30139.85,
+          "validation_exec_latency_ms": 10.23,
+          "explanation_latency_ms": 1644.93,
+          "total_latency_ms": 31795.01
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_concert_singer_008",
+    "db_id": "concert_singer",
+    "question": "Show the names of stadiums whose capacity is greater than the average stadium capacity and that hosted at least one concert, along with their concert count.",
+    "gold_sql": "SELECT st.Name, COUNT(c.concert_ID) FROM stadium AS st JOIN concert AS c ON st.Stadium_ID = c.Stadium_ID WHERE st.Capacity > (SELECT AVG(Capacity) FROM stadium) GROUP BY st.Stadium_ID, st.Name;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.name, COUNT(T2.concert_id) FROM stadium AS T1 JOIN concert AS T2 ON T1.stadium_id = T2.stadium_id WHERE T1.capacity > (SELECT AVG(capacity) FROM stadium) GROUP BY T1.stadium_id;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 919.15,
+          "validation_exec_latency_ms": 9.35,
+          "explanation_latency_ms": 2778.23,
+          "total_latency_ms": 3706.73
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Name, COUNT(T2.concert_ID) FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T1.Capacity > (SELECT AVG(Capacity) FROM stadium) GROUP BY T1.Stadium_ID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1132.76,
+          "validation_exec_latency_ms": 9.28,
+          "explanation_latency_ms": 885.64,
+          "total_latency_ms": 2027.68
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Name, COUNT(T2.concert_ID) FROM stadium AS T1 JOIN concert AS T2 ON T1.Stadium_ID = T2.Stadium_ID WHERE T1.Capacity > (SELECT AVG(Capacity) FROM stadium) GROUP BY T1.Stadium_ID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1689.85,
+          "validation_exec_latency_ms": 9.28,
+          "explanation_latency_ms": 3082.4,
+          "total_latency_ms": 4781.53
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_001",
+    "db_id": "pets_1",
+    "question": "Find the number of pets whose weight is greater than 10.",
+    "gold_sql": "SELECT COUNT(*) FROM Pets WHERE weight > 10;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM pets WHERE weight > 10;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 7804.11,
+          "validation_exec_latency_ms": 7.73,
+          "explanation_latency_ms": 10323.29,
+          "total_latency_ms": 18135.13
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM Pets WHERE weight > 10;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 919.98,
+          "validation_exec_latency_ms": 7.03,
+          "explanation_latency_ms": 5053.72,
+          "total_latency_ms": 5980.73
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM Pets WHERE weight > 10;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1057.37,
+          "validation_exec_latency_ms": 7.46,
+          "explanation_latency_ms": 936.94,
+          "total_latency_ms": 2001.77
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_002",
+    "db_id": "pets_1",
+    "question": "List the first and last names of all students whose age is at least 22.",
+    "gold_sql": "SELECT Fname, LName FROM Student WHERE Age >= 22;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT fname, lname FROM student WHERE age >= 22;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 923.39,
+          "validation_exec_latency_ms": 7.78,
+          "explanation_latency_ms": 2765.76,
+          "total_latency_ms": 3696.93
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Fname, LName FROM Student WHERE Age >= 22;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 959.69,
+          "validation_exec_latency_ms": 7.93,
+          "explanation_latency_ms": 781.33,
+          "total_latency_ms": 1748.95
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Fname, LName FROM Student WHERE Age >= 22;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1653.14,
+          "validation_exec_latency_ms": 7.69,
+          "explanation_latency_ms": 991.94,
+          "total_latency_ms": 2652.77
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_003",
+    "db_id": "pets_1",
+    "question": "Find the maximum weight for each type of pet.",
+    "gold_sql": "SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT pettype, MAX(weight) FROM pets GROUP BY pettype;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3189.19,
+          "validation_exec_latency_ms": 7.81,
+          "explanation_latency_ms": 870.03,
+          "total_latency_ms": 4067.03
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 771.69,
+          "validation_exec_latency_ms": 7.83,
+          "explanation_latency_ms": 855.69,
+          "total_latency_ms": 1635.21
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT PetType, MAX(weight) FROM Pets GROUP BY PetType;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 894.14,
+          "validation_exec_latency_ms": 7.76,
+          "explanation_latency_ms": 1362.2,
+          "total_latency_ms": 2264.1
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_004",
+    "db_id": "pets_1",
+    "question": "Show each city code and the number of students living there, ordered from most to fewest students, limited to the top 5.",
+    "gold_sql": "SELECT city_code, COUNT(*) FROM Student GROUP BY city_code ORDER BY COUNT(*) DESC LIMIT 5;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT city_code, COUNT(*) AS student_count FROM student GROUP BY city_code ORDER BY student_count DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 930.11,
+          "validation_exec_latency_ms": 8.91,
+          "explanation_latency_ms": 27634.6,
+          "total_latency_ms": 28573.62
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT city_code, COUNT(*) AS student_count FROM Student GROUP BY city_code ORDER BY student_count DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 846.93,
+          "validation_exec_latency_ms": 9.89,
+          "explanation_latency_ms": 18082.19,
+          "total_latency_ms": 18939.01
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT city_code, COUNT(*) AS student_count FROM Student GROUP BY city_code ORDER BY student_count DESC LIMIT 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 964.55,
+          "validation_exec_latency_ms": 8.08,
+          "explanation_latency_ms": 1501.59,
+          "total_latency_ms": 2474.22
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_005",
+    "db_id": "pets_1",
+    "question": "List the first names of female students who own a dog along with the number of dogs each owns.",
+    "gold_sql": "SELECT s.Fname, COUNT(p.PetID) FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE s.Sex = 'F' AND p.PetType = 'dog' GROUP BY s.StuID, s.Fname;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.fname, COUNT(*) FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T1.sex = 'F' AND T3.pettype = 'dog' GROUP BY T1.stuid;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1752.11,
+          "validation_exec_latency_ms": 9.38,
+          "explanation_latency_ms": 792.51,
+          "total_latency_ms": 2554.0
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Fname, COUNT(*) FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T1.Sex = 'F' AND T3.PetType = 'dog' GROUP BY T1.StuID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1399.48,
+          "validation_exec_latency_ms": 9.35,
+          "explanation_latency_ms": 1316.99,
+          "total_latency_ms": 2725.82
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Fname, COUNT(*) FROM Student AS T1 JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T1.Sex = 'F' AND T3.PetType = 'dog' GROUP BY T1.StuID;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1027.31,
+          "validation_exec_latency_ms": 9.31,
+          "explanation_latency_ms": 800.79,
+          "total_latency_ms": 1837.41
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_006",
+    "db_id": "pets_1",
+    "question": "Find the majors that have more than 5 students, along with the average age of students in each of those majors.",
+    "gold_sql": "SELECT Major, AVG(Age) FROM Student GROUP BY Major HAVING COUNT(*) > 5;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT major, AVG(age) FROM student GROUP BY major HAVING COUNT(stuid) > 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 948.66,
+          "validation_exec_latency_ms": 8.11,
+          "explanation_latency_ms": 1674.07,
+          "total_latency_ms": 2630.84
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Major, AVG(Age) FROM Student GROUP BY Major HAVING COUNT(*) > 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 940.19,
+          "validation_exec_latency_ms": 7.33,
+          "explanation_latency_ms": 1229.97,
+          "total_latency_ms": 2177.49
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Major, AVG(Age) FROM Student GROUP BY Major HAVING COUNT(*) > 5;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1204.83,
+          "validation_exec_latency_ms": 7.98,
+          "explanation_latency_ms": 3677.47,
+          "total_latency_ms": 4890.28
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_007",
+    "db_id": "pets_1",
+    "question": "Find the first name and age of students who do not own a cat.",
+    "gold_sql": "SELECT Fname, Age FROM Student WHERE StuID NOT IN (SELECT s.StuID FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE p.PetType = 'cat');",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT fname, age FROM student WHERE stuid NOT IN (SELECT T1.stuid FROM has_pet AS T1 JOIN pets AS T2 ON T1.petid = T2.petid WHERE T2.pettype = 'cat');",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 9563.66,
+          "validation_exec_latency_ms": 9.2,
+          "explanation_latency_ms": 774.47,
+          "total_latency_ms": 10347.33
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Fname, Age FROM Student WHERE StuID NOT IN (SELECT T1.StuID FROM Has_Pet AS T1 JOIN Pets AS T2 ON T1.PetID = T2.PetID WHERE T2.PetType = 'cat');",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1494.59,
+          "validation_exec_latency_ms": 9.43,
+          "explanation_latency_ms": 919.55,
+          "total_latency_ms": 2423.57
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT Fname, Age FROM Student WHERE StuID NOT IN (SELECT T1.StuID FROM Has_Pet AS T1 JOIN Pets AS T2 ON T1.PetID = T2.PetID WHERE T2.PetType = 'cat');",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1700.71,
+          "validation_exec_latency_ms": 8.19,
+          "explanation_latency_ms": 4808.52,
+          "total_latency_ms": 6517.42
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_pets_1_008",
+    "db_id": "pets_1",
+    "question": "List the first names of students who either own a pet weighing over 12 or are older than the average student age.",
+    "gold_sql": "SELECT s.Fname FROM Student AS s JOIN Has_Pet AS hp ON s.StuID = hp.StuID JOIN Pets AS p ON hp.PetID = p.PetID WHERE p.weight > 12 UNION SELECT Fname FROM Student WHERE Age > (SELECT AVG(Age) FROM Student);",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT T1.fname FROM student AS T1 JOIN has_pet AS T2 ON T1.stuid = T2.stuid JOIN pets AS T3 ON T2.petid = T3.petid WHERE T3.weight > 12 OR T1.age > (SELECT AVG(age) FROM student);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1052.0,
+          "validation_exec_latency_ms": 9.67,
+          "explanation_latency_ms": 1832.35,
+          "total_latency_ms": 2894.02
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 LEFT JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID LEFT JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.weight > 12 OR T1.Age > (SELECT AVG(Age) FROM Student);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1039.64,
+          "validation_exec_latency_ms": 8.9,
+          "explanation_latency_ms": 1016.37,
+          "total_latency_ms": 2064.91
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT DISTINCT T1.Fname FROM Student AS T1 LEFT JOIN Has_Pet AS T2 ON T1.StuID = T2.StuID LEFT JOIN Pets AS T3 ON T2.PetID = T3.PetID WHERE T3.weight > 12 OR T1.Age > (SELECT AVG(Age) FROM Student);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1864.59,
+          "validation_exec_latency_ms": 9.74,
+          "explanation_latency_ms": 895.32,
+          "total_latency_ms": 2769.65
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_001",
+    "db_id": "car_1",
+    "question": "List all continent IDs and names.",
+    "gold_sql": "SELECT ContId, Continent FROM continents;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT contid, continent FROM continents;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1133.7,
+          "validation_exec_latency_ms": 7.66,
+          "explanation_latency_ms": 802.07,
+          "total_latency_ms": 1943.43
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT ContId, Continent FROM continents;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1131.85,
+          "validation_exec_latency_ms": 7.82,
+          "explanation_latency_ms": 1664.79,
+          "total_latency_ms": 2804.46
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT ContId, Continent FROM continents;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1222.03,
+          "validation_exec_latency_ms": 7.86,
+          "explanation_latency_ms": 1300.05,
+          "total_latency_ms": 2529.94
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_002",
+    "db_id": "car_1",
+    "question": "How many cars in the dataset have 8 cylinders?",
+    "gold_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders = 8;",
+    "hardness": "easy",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE cylinders = 8;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 950.23,
+          "validation_exec_latency_ms": 7.7,
+          "explanation_latency_ms": 756.02,
+          "total_latency_ms": 1713.95
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders = 8;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 35947.94,
+          "validation_exec_latency_ms": 10.15,
+          "explanation_latency_ms": 9397.93,
+          "total_latency_ms": 45356.02
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT COUNT(*) FROM cars_data WHERE Cylinders = 8;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1028.64,
+          "validation_exec_latency_ms": 7.72,
+          "explanation_latency_ms": 3047.03,
+          "total_latency_ms": 4083.39
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_003",
+    "db_id": "car_1",
+    "question": "How many countries belong to each continent? List the continent ID, continent name, and country count.",
+    "gold_sql": "SELECT c.ContId, c.Continent, COUNT(*) FROM continents AS c JOIN countries AS co ON c.ContId = co.Continent GROUP BY c.ContId, c.Continent;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.contid, T1.continent, COUNT(T2.countryid) FROM continents AS T1 JOIN countries AS T2 ON T1.contid = T2.continent GROUP BY T1.contid, T1.continent;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 913.47,
+          "validation_exec_latency_ms": 9.16,
+          "explanation_latency_ms": 810.65,
+          "total_latency_ms": 1733.28
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.ContId, T1.Continent, COUNT(T2.CountryId) FROM continents AS T1 JOIN countries AS T2 ON T1.ContId = T2.Continent GROUP BY T1.ContId, T1.Continent;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1044.35,
+          "validation_exec_latency_ms": 8.76,
+          "explanation_latency_ms": 1041.06,
+          "total_latency_ms": 2094.17
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.ContId, T1.Continent, COUNT(T2.CountryId) FROM continents AS T1 JOIN countries AS T2 ON T1.ContId = T2.Continent GROUP BY T1.ContId, T1.Continent;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1214.48,
+          "validation_exec_latency_ms": 8.78,
+          "explanation_latency_ms": 868.73,
+          "total_latency_ms": 2091.99
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_004",
+    "db_id": "car_1",
+    "question": "What is the average weight of cars for each cylinder count, ordered by cylinder count ascending?",
+    "gold_sql": "SELECT Cylinders, AVG(Weight) FROM cars_data GROUP BY Cylinders ORDER BY Cylinders ASC;",
+    "hardness": "medium",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT cylinders, AVG(weight) FROM cars_data GROUP BY cylinders ORDER BY cylinders ASC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 895.39,
+          "validation_exec_latency_ms": 7.57,
+          "explanation_latency_ms": 972.17,
+          "total_latency_ms": 1875.13
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT Cylinders, AVG(Weight) FROM cars_data GROUP BY Cylinders ORDER BY Cylinders ASC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1020.82,
+          "validation_exec_latency_ms": 8.0,
+          "explanation_latency_ms": 27325.94,
+          "total_latency_ms": 28354.76
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT cylinders, AVG(weight) FROM cars_data GROUP BY cylinders ORDER BY cylinders ASC;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 3825.89,
+          "validation_exec_latency_ms": 8.17,
+          "explanation_latency_ms": 4846.04,
+          "total_latency_ms": 8680.1
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_005",
+    "db_id": "car_1",
+    "question": "Which country has the most car makers? List the country name and maker count.",
+    "gold_sql": "SELECT co.CountryName, COUNT(*) FROM car_makers AS cm JOIN countries AS co ON cm.Country = co.CountryId GROUP BY co.CountryId, co.CountryName ORDER BY COUNT(*) DESC LIMIT 1;",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.countryname, COUNT(*) FROM countries AS T1 JOIN car_makers AS T2 ON T1.countryid = T2.country GROUP BY T1.countryname ORDER BY COUNT(*) DESC LIMIT 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4860.47,
+          "validation_exec_latency_ms": 8.57,
+          "explanation_latency_ms": 4795.63,
+          "total_latency_ms": 9664.67
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.CountryName, COUNT(*) AS maker_count FROM countries AS T1 JOIN car_makers AS T2 ON T1.CountryId = T2.Country GROUP BY T1.CountryName ORDER BY maker_count DESC LIMIT 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1577.76,
+          "validation_exec_latency_ms": 8.15,
+          "explanation_latency_ms": 5844.26,
+          "total_latency_ms": 7430.17
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T2.CountryName, COUNT(*) AS maker_count FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId GROUP BY T2.CountryName ORDER BY maker_count DESC LIMIT 1;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1216.81,
+          "validation_exec_latency_ms": 8.22,
+          "explanation_latency_ms": 1101.44,
+          "total_latency_ms": 2326.47
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_006",
+    "db_id": "car_1",
+    "question": "Find the models of cars whose weight is below the average car weight.",
+    "gold_sql": "SELECT cn.Model FROM car_names AS cn JOIN cars_data AS cd ON cn.MakeId = cd.Id WHERE cd.Weight < (SELECT AVG(Weight) FROM cars_data);",
+    "hardness": "hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.model FROM model_list AS T1 JOIN cars_data AS T2 ON T1.modelid = T2.id WHERE T2.weight < (SELECT AVG(weight) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "join_path",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 943.74,
+          "validation_exec_latency_ms": 8.96,
+          "explanation_latency_ms": 2680.4,
+          "total_latency_ms": 3633.1
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Model FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Weight < (SELECT AVG(Weight) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": true,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 917.27,
+          "validation_exec_latency_ms": 9.06,
+          "explanation_latency_ms": 762.72,
+          "total_latency_ms": 1689.05
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T2.Model FROM cars_data AS T1 JOIN car_names AS T2 ON T1.Id = T2.MakeId WHERE T1.Weight < (SELECT AVG(Weight) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 914.25,
+          "validation_exec_latency_ms": 9.17,
+          "explanation_latency_ms": 24846.86,
+          "total_latency_ms": 25770.28
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_007",
+    "db_id": "car_1",
+    "question": "Find the make and production year of all cars produced in the earliest year.",
+    "gold_sql": "SELECT cn.Make, cd.Year FROM cars_data AS cd JOIN car_names AS cn ON cd.Id = cn.MakeId WHERE cd.Year = (SELECT MIN(Year) FROM cars_data);",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.make, T2.year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.makeid = T2.id WHERE T2.year = (SELECT MIN(year) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1023.97,
+          "validation_exec_latency_ms": 9.22,
+          "explanation_latency_ms": 1029.32,
+          "total_latency_ms": 2062.51
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Make, T2.Year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Year = (SELECT MIN(Year) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1014.64,
+          "validation_exec_latency_ms": 8.94,
+          "explanation_latency_ms": 1125.75,
+          "total_latency_ms": 2149.33
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.Make, T2.Year FROM car_names AS T1 JOIN cars_data AS T2 ON T1.MakeId = T2.Id WHERE T2.Year = (SELECT MIN(Year) FROM cars_data);",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": true,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 4801.82,
+          "validation_exec_latency_ms": 9.41,
+          "explanation_latency_ms": 9332.91,
+          "total_latency_ms": 14144.14
+        },
+        "cache_hit": false
+      }
+    }
+  },
+  {
+    "id": "spider_car_1_008",
+    "db_id": "car_1",
+    "question": "List the full names of car makers located in America that produce more than 2 models.",
+    "gold_sql": "SELECT cm.FullName FROM car_makers AS cm JOIN countries AS co ON cm.Country = co.CountryId JOIN continents AS c ON co.Continent = c.ContId JOIN model_list AS ml ON cm.Id = ml.Maker WHERE c.Continent = 'america' GROUP BY cm.Id, cm.FullName HAVING COUNT(ml.ModelId) > 2;",
+    "hardness": "extra hard",
+    "is_ambiguous": false,
+    "results": {
+      "baseline": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.fullname FROM car_makers AS T1 JOIN countries AS T2 ON T1.country = T2.countryid JOIN model_list AS T3 ON T1.id = T3.maker WHERE T2.continent = (SELECT contid FROM continents WHERE continent = 'America') GROUP BY T1.id HAVING COUNT(T3.model) > 2;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": false
+        },
+        "failure_category": "subquery_setop",
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 944.81,
+          "validation_exec_latency_ms": 9.91,
+          "explanation_latency_ms": 2275.91,
+          "total_latency_ms": 3230.63
+        },
+        "cache_hit": false
+      },
+      "grounded_schema": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.FullName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId JOIN continents AS T3 ON T2.Continent = T3.ContId JOIN model_list AS T4 ON T1.Id = T4.Maker WHERE T3.Continent = 'america' GROUP BY T1.Id HAVING COUNT(T4.ModelId) > 2;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1202.11,
+          "validation_exec_latency_ms": 9.52,
+          "explanation_latency_ms": 3191.14,
+          "total_latency_ms": 4402.77
+        },
+        "cache_hit": false
+      },
+      "grounded": {
+        "status": "ok",
+        "generated_sql": "SELECT T1.FullName FROM car_makers AS T1 JOIN countries AS T2 ON T1.Country = T2.CountryId JOIN continents AS T3 ON T2.Continent = T3.ContId JOIN model_list AS T4 ON T1.Id = T4.Maker WHERE T3.Continent = 'america' GROUP BY T1.Id HAVING COUNT(T4.ModelId) > 2;",
+        "clarification_question": null,
+        "error_message": null,
+        "verdict": {
+          "outcome": "answerable",
+          "syntax_validity": true,
+          "schema_compliance": true,
+          "execution_success": true,
+          "exact_match": false,
+          "em": false,
+          "ex": true
+        },
+        "failure_category": null,
+        "latency_breakdown_ms": {
+          "sql_gen_latency_ms": 1029.21,
+          "validation_exec_latency_ms": 9.65,
+          "explanation_latency_ms": 731.34,
+          "total_latency_ms": 1770.2
+        },
+        "cache_hit": false
+      }
+    }
+  }
+]
