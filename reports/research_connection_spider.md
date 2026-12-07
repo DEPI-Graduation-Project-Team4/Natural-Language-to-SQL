@@ -119,16 +119,24 @@ The insights from Yu et al. (2018) directly shaped our system architecture acros
 
 ## 6. Empirical Results & Analysis
 
-*(Note: The empirical results table below will be populated by Member 4 upon completion of the full Stage 5 evaluation suite runs across all three configurations on test_set.json and spider_subset.json).*
+The table below reports the final Stage 5 evaluation results (`gemini-3.1-flash-lite`, `temperature=0.0`, `seed=42`, `0` cache hits) across all three configurations on `test_set.json` (`n = 40`: 32 answerable + 8 ambiguous) and `spider_subset.json` (`n = 24`: 3 unseen DBs × 8):
 
 | Configuration | Domain | Syntax Validity (%) | Schema Compliance (%) | Execution Accuracy (EX %) | Component EM (%) | Ambiguity F1 | Mean Latency (ms) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline** | In-Domain (University) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | N/A (Never abstains) | *Pending M4* |
-| **Baseline** | Cross-Domain (Spider) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | N/A (Never abstains) | *Pending M4* |
-| **Grounded Schema** | In-Domain (University) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | N/A (Never abstains) | *Pending M4* |
-| **Grounded Schema** | Cross-Domain (Spider) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | N/A (Never abstains) | *Pending M4* |
-| **Grounded** | In-Domain (University) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* |
-| **Grounded** | Cross-Domain (Spider) | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* | *Pending M4* |
+| **Baseline** | In-Domain (University, n=32/40) | 100.0% (32/32) | 100.0% (32/32) | 40.6% (13/32)* | 25.0% (8/32) | N/A (Never abstains; R=0%, FA=0%) | 9,349.2 |
+| **Baseline** | Cross-Domain (Spider, n=24) | 100.0% (24/24) | 100.0% (24/24) | 87.5% (21/24) | 54.2% (13/24) | N/A (Never abstains; FA=0%) | 5,444.7 |
+| **Grounded Schema** | In-Domain (University, n=32/40) | 100.0% (32/32) | 100.0% (32/32) | 40.6% (13/32)* | 25.0% (8/32) | N/A (Never abstains; R=0%, FA=0%) | 6,909.0 |
+| **Grounded Schema** | Cross-Domain (Spider, n=24) | 100.0% (24/24) | 100.0% (24/24) | **100.0% (24/24)** | **66.7% (16/24)** | N/A (Never abstains; FA=0%) | 8,490.2 |
+| **Grounded** | In-Domain (University, n=32/40) | 100.0% (32/32) | 100.0% (32/32) | 40.6% (13/32)* | 25.0% (8/32) | **0.667** (P=100%, R=50%, FA=0%, Rel=100%) | 11,848.1 |
+| **Grounded** | Cross-Domain (Spider, n=24) | 100.0% (24/24) | 100.0% (24/24) | **100.0% (24/24)** | **66.7% (16/24)** | N/A (0 ambiguous; FA=0%) | 6,869.1 |
+
+*\*Supplementary diagnostic:* 13 of 19 strict in-domain EX mismatches stem from Gold SQL projecting extra ID/context columns not requested in the English question (`projection_mismatch`); ignoring unrequested extra Gold columns raises in-domain **Relaxed EX to 90.6% (29/32)** across all three configs.
+
+### Key Empirical Findings
+1. **Schema Grounding Pays Off Cross-Domain:** On the three unseen Spider databases (`concert_singer`, `pets_1`, `car_1`), adding full DDL, PK/FK join graphs, 3 sample rows, and low-cardinality values (`grounded_schema`) improved EX from **87.5% (21/24) → 100.0% (24/24)** (+3 items, exceeding our 2-item small-sample noise threshold) and Component EM from **54.2% → 66.7%**, specifically resolving complex Hard/Extra-Hard multi-table joins and subqueries (`spider_car_1_006`, `spider_car_1_008`, `spider_pets_1_008`).
+2. **EX > EM Confirms Spider's Metric Trade-off:** Every Spider config exhibited **8 semantic equivalence cases (`EX > EM`)** and every in-domain config exhibited **5**, where valid SQL paraphrases (e.g., `JOIN` vs. `IN` subquery, `NOT IN` vs. `EXCEPT`) produced exact Gold result tuples despite differing AST clause structures.
+3. **Safe Ambiguity Abstention Without Regressing Answerable SQL:** Enabling ambiguity rules in `grounded` mode preserved **100.0% Spider EX** and **0.0% false abstention** across all 56 answerable queries, while catching **4/8 (50.0% recall)** ambiguous queries with **100.0% precision** and **100.0% dual-reviewer Clarification Relevance (4/4)**.
+4. **Latency & Contamination Context:** Local AST validation and read-only SQLite execution averaged **8.2–9.1 ms**; total end-to-end latency (**5.4–11.8 s**) reflects Gemini free-tier (~15 RPM) HTTP 429 retry backoff. Consistent with Section 4.1, Spider's 100% grounded EX may partially reflect LLM pretraining exposure, whereas the custom `university.db` (100% schema compliance, 90.6% Relaxed EX) serves as our contamination-free control.
 
 ---
 

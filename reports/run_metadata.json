@@ -18,12 +18,13 @@
     "pandas": "3.0.6"
   },
   "clarification_reviews": {
-    "relevant": 0,
-    "scored": 0,
-    "pending": 4
+    "relevant": 4,
+    "scored": 4,
+    "pending": 0
   },
   "warnings": [
     "No git commit found; commit the code before the final run."
   ],
-  "cache_hits": 0
+  "cache_hits": 0,
+  "rescored_at": "2026-12-07T11:15:33+00:00"
 }
