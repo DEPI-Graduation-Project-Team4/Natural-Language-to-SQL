@@ -1,0 +1,28 @@
+name: nl2sql
+services:
+  app:
+    image: ${IMAGE}
+    restart: unless-stopped
+    env_file: .env
+    volumes: [state:/state]
+    expose: ["8501"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+  evaluate:            # docker compose --profile tools run --rm evaluate
+    image: ${IMAGE}
+    profiles: [tools]
+    env_file: .env
+    volumes: [state:/state]
+    command: ["python", "-m", "src.evaluate", "--split", "final", "--out", "/state/reports"]
+volumes:
+  state:
+  caddy_data:
+  caddy_config:
